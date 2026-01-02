@@ -42,4 +42,8 @@ else()
             add_subdirectory(sycl)
         endif()
     endif()
+    # LlamaCog examples
+    if (LLAMA_LLAMACOG)
+        add_subdirectory(llamacog)
+    endif()
 endif()
