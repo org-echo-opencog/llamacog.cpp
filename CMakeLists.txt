@@ -116,6 +116,9 @@ option(LLAMA_HTTPLIB    "llama: if libcurl is disabled, use httplib to download 
 option(LLAMA_OPENSSL    "llama: use openssl to support HTTPS" OFF)
 option(LLAMA_LLGUIDANCE "llama-common: include LLGuidance library for structured output in common utils" OFF)
 
+# LlamaCog - OpenCog AtomSpace integration
+option(LLAMA_LLAMACOG   "llama: build LlamaCog OpenCog AtomSpace integration" ON)
+
 # Required for relocatable CMake package
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/build-info.cmake)
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/common.cmake)
@@ -219,6 +222,12 @@ if (LLAMA_BUILD_COMMON)
     if (LLAMA_HTTPLIB)
         add_subdirectory(vendor/cpp-httplib)
     endif()
+endif()
+
+# LlamaCog - OpenCog AtomSpace integration
+if (LLAMA_LLAMACOG AND LLAMA_BUILD_COMMON)
+    message(STATUS "Building LlamaCog OpenCog integration")
+    add_subdirectory(src/llamacog)
 endif()
 
 if (LLAMA_BUILD_COMMON AND LLAMA_BUILD_TESTS AND NOT CMAKE_JS_VERSION)
